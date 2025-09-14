@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Dipen's NoteBook</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <h1 id="title"></h1>
+  <p>
+    <span id="studentLabel"></span>:
+    <span id="studentName"></span>
+  </p>
+
+  <button id="writerBtn"></button>
+  <button id="readerBtn"></button>
+
+  <!-- Scripts -->
+  <script src="lang/messages/en/user.js"></script>
+  <script src="js/index.js"></script>
+</body>
+
+</html>
+<!-- ANS 1:  Yes. LocalStorage is scoped per origin. Since both pages belong to the same origin, 
+they share the same LocalStorage. So if you update notes in writer.html, reader.html will be able to read them. -->
+
+<!-- ANS 2 : No. LocalStorage is not shared between different browsers. Each browser maintains its own separate
+LocalStorage storage area. -->

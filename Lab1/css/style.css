@@ -1,0 +1,140 @@
+/* ===== reset / base ===== */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+:root {
+  --bg: #accbf9;
+  --panel: #ffffff;
+  --panel-2: #f9fafc;
+  --text: #1f2937;
+  --muted: #ffffff;
+  --border: #d1d5db;
+  --brand: #3b82f6;
+  --brand-2: #2563eb;
+  --danger: #dc2626;
+  --shadow: 0 6px 16px rgba(0,0,0,.08);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 500 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 18px 40px;
+}
+
+p{
+    font-size: x-large;
+}
+
+/* layout width */
+#saveTime, #retrieveTime, #pageHeading, #noteContainer, #readerNotes,
+#addNoteBtn, #backBtn {
+  width: min(960px, 92vw);
+}
+
+/* headings */
+#pageHeading {
+  margin: 6px 0 0;
+  font-size: clamp(1.25rem, 2vw + 1rem, 2rem);
+}
+
+#saveTime, #retrieveTime {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-top: -6px;
+}
+
+/* buttons */
+#addNoteBtn, #backBtn, #writerBtn, #readerBtn,
+.edit-save, .remove {
+    font-size: larger;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all .15s ease;
+  box-shadow: var(--shadow);
+}
+
+#addNoteBtn, #writerBtn, #readerBtn {
+  background: linear-gradient(180deg, var(--brand), var(--brand-2));
+  border-color: var(--brand-2);
+  color: #fff;
+}
+#addNoteBtn:hover, #writerBtn:hover, #readerBtn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+#backBtn:hover, .edit-save:hover, .remove:hover {
+  transform: translateY(-1px);
+}
+
+/* notes grid */
+#noteContainer, #readerNotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+/* note cards */
+#noteContainer > div,
+#readerNotes .note {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  transition: transform .08s ease, border-color .15s ease;
+
+  /* ✅ Added Fixes for Overflow */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  max-width: 100%;
+  overflow: hidden;
+}
+#noteContainer > div:hover,
+#readerNotes .note:hover {
+  transform: translateY(-1px);
+}
+
+/* textareas */
+#noteContainer textarea {
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .15s ease;
+}
+#noteContainer textarea:focus {
+  border-color: var(--brand);
+}
+
+/* remove button red */
+#noteContainer .remove {
+  background: linear-gradient(180deg, var(--danger), #b91c1c);
+  border-color: #991b1b;
+  color: #fff;
+}
+
+/* ✅ Fix for images, code blocks, etc. inside notes */
+#readerNotes .note img,
+#readerNotes .note pre,
+#readerNotes .note code {
+  max-width: 100%;
+  overflow-x: auto;
+  display: block;
+}
